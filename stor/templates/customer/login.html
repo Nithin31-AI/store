@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>near_store — Login</title>
+
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <style>
+    /* ── Login-specific extras ── */
+    body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .tab-row { display: flex; gap: 8px; margin-bottom: 18px; }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: 2px solid #d1d5db;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #6b7280;
+      transition: all .2s;
+    }
+    .tab-btn.active {
+      background: #3b82f6;
+      border-color: #3b82f6;
+      color: #fff;
+    }
+
+    .form-section { display: none; }
+    .form-section.visible { display: block; }
+
+    .input { margin-bottom: 12px; }
+
+    .link-text {
+      font-size: 13px;
+      color: #3b82f6;
+      cursor: pointer;
+      text-align: center;
+      margin-top: 8px;
+      display: block;
+    }
+    .link-text:hover { text-decoration: underline; }
+
+    .logo-title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+    }
+    .logo-subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 20px;
+    }
+
+    .btn-full { width: 100%; margin-top: 4px; padding: 12px; font-size: 15px; }
+
+    #errorMsg {
+      background: #fee2e2;
+      color: #991b1b;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body class="auth-bg">
+
+<div class="container">
+  <div class="card login-card">
+
+    <!-- Logo -->
+    <div class="logo-title">🛍️ near_store</div>
+    <div class="logo-subtitle">Your neighbourhood, delivered fast</div>
+
+    <!-- Error message box -->
+    <div id="errorMsg"></div>
+
+    <!-- Tabs -->
+    <div class="tab-row">
+      <button class="tab-btn active" id="customerTab">Customer</button>
+      <button class="tab-btn"        id="storeTab">Store Owner</button>
+    </div>
+
+    <!-- ── Customer Login ──────────────────── -->
+    <div class="form-section visible" id="customerLogin">
+      <input class="input" type="text"     id="username" placeholder="Username">
+      <input class="input" type="password" id="password" placeholder="Password">
+      <button class="btn btn-primary btn-full" onclick="login()">Login</button>
+      <span class="link-text" id="showCustomerRegister">New here? Register →</span>
+    </div>
+
+    <!-- ── Customer Register ──────────────── -->
+    <div class="form-section" id="customerRegister">
+      <input class="input" type="text"     id="reg_username" placeholder="Choose a username">
+      <input class="input" type="text"     id="reg_phone"    placeholder="Phone Number">
+      <input class="input" type="text"     id="reg_address"  placeholder="Delivery Address">
+      <input class="input" type="password" id="reg_password" placeholder="Password">
+      <input class="input" type="password" id="reg_confirm"  placeholder="Confirm Password">
+      <button class="btn btn-primary btn-full" onclick="registerCustomer()">Create Account</button>
+      <span class="link-text" id="backToCustomerLogin">← Back to Login</span>
+    </div>
+
+    <!-- ── Store Login ─────────────────────── -->
+    <div class="form-section" id="storeLogin">
+      <input class="input" type="text"     id="store_username" placeholder="Store Username / ID">
+      <input class="input" type="password" id="store_password" placeholder="Password">
+      <button class="btn btn-primary btn-full" onclick="loginStore()">Login as Store</button>
+      <span class="link-text" id="showStoreRegister">New store? Request Access →</span>
+    </div>
+
+    <!-- ── Store Register ─────────────────── -->
+    <div class="form-section" id="storeRegister">
+      <input class="input" type="text"     id="sr_name"     placeholder="Store Name">
+      <input class="input" type="text"     id="sr_owner"    placeholder="Owner Name">
+      <input class="input" type="text"     id="sr_phone"    placeholder="Phone Number">
+      <input class="input" type="email"    id="sr_email"    placeholder="Email">
+      <input class="input" type="text"     id="sr_address"  placeholder="Store Address">
+      <input class="input" type="password" id="sr_password" placeholder="Password">
+      <button class="btn btn-primary btn-full" onclick="registerStore()">Request Approval</button>
+      <span class="link-text" id="backToStoreLogin">← Back to Login</span>
+    </div>
+
+  </div>
+</div>
+
+{% load static %}
+<script src="{% static 'js/app.js' %}"></script>
+
+<script>
+  // ─────────────────────────────────────
+  // Helpers
+  // ─────────────────────────────────────
+
+  function showError(msg) {
+    const el = document.getElementById('errorMsg');
+    el.textContent = msg;
+    el.style.display = 'block';
+    setTimeout(() => { el.style.display = 'none'; }, 4000);
+  }
+
+  function showSuccess(msg) {
+    const el = document.getElementById('errorMsg');
+    el.textContent = msg;
+    el.style.display = 'block';
+    el.style.background = '#dcfce7';
+    el.style.color = '#166534';
+    setTimeout(() => {
+      el.style.display = 'none';
+      // restore error colors
+      el.style.background = '#fee2e2';
+      el.style.color = '#991b1b';
+    }, 4000);
+  }
+
+  async function postJson(url, payload) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || res.statusText || 'Request failed');
+    }
+    return data;
+  }
+
+  // ─────────────────────────────────────
+  // CUSTOMER LOGIN
+  // ─────────────────────────────────────
+  async function login() {
+    const username = document.getElementById('username')?.value?.trim();
+    const password = document.getElementById('password')?.value;
+
+    if (!username || !password) {
+      showError('Please enter username and password');
+      return;
+    }
+
+    try {
+      const data = await postJson('/api/login/', { username, password });
+
+      // Save JWT and basic user info
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('refresh', data.refresh || '');
+      localStorage.setItem('user_id', data.user_id);
+      localStorage.setItem('username', data.username);
+
+      showSuccess('Login successful. Redirecting...');
+      // Customer home page (Django view at path "home/")
+      window.location.href = '/home/';
+    } catch (err) {
+      showError(err.message);
+    }
+  }
+
+  // ─────────────────────────────────────
+  // CUSTOMER REGISTER
+  // ─────────────────────────────────────
+  async function registerCustomer() {
+    const username = document.getElementById('reg_username')?.value?.trim();
+    const phone    = document.getElementById('reg_phone')?.value?.trim();
+    const address  = document.getElementById('reg_address')?.value?.trim();
+    const password = document.getElementById('reg_password')?.value;
+    const confirm  = document.getElementById('reg_confirm')?.value;
+
+    if (!username || !phone || !address || !password || !confirm) {
+      showError('Please fill in all fields');
+      return;
+    }
+    if (password !== confirm) {
+      showError('Passwords do not match');
+      return;
+    }
+
+    try {
+      const data = await postJson('/api/register/', {
+        username,
+        password,
+        phone,
+        address,
+      });
+
+      // Optionally store token immediately after registration
+      if (data.token) {
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('refresh', data.refresh || '');
+      }
+
+      showSuccess('Account created. You can now log in.');
+      // Switch back to customer login form
+      document.getElementById('backToCustomerLogin').click();
+    } catch (err) {
+      showError(err.message);
+    }
+  }
+
+  // ─────────────────────────────────────
+  // STORE LOGIN
+  // ─────────────────────────────────────
+  async function loginStore() {
+    const username = document.getElementById('store_username')?.value?.trim();
+    const password = document.getElementById('store_password')?.value;
+
+    if (!username || !password) {
+      showError('Please fill in all fields');
+      return;
+    }
+
+    try {
+      const data = await postJson('/api/login/', { username, password });
+
+      localStorage.setItem('token',    data.token);
+      localStorage.setItem('user_id',  data.user_id);
+      localStorage.setItem('username', data.username);
+      if (data.store_id) {
+        localStorage.setItem('store_id', data.store_id);
+      }
+
+      showSuccess('Store login successful. Redirecting...');
+
+      // Frontend store dashboard page (Django view at "store/dashboard-page/")
+      window.location.href = '/store/dashboard-page/';
+    } catch (err) {
+      showError(err.message);
+    }
+  }
+
+  // ─────────────────────────────────────
+  // STORE REGISTER
+  // ─────────────────────────────────────
+  async function registerStore() {
+    const name     = document.getElementById('sr_name')?.value?.trim();
+    const owner    = document.getElementById('sr_owner')?.value?.trim();
+    const phone    = document.getElementById('sr_phone')?.value?.trim();
+    const email    = document.getElementById('sr_email')?.value?.trim();
+    const address  = document.getElementById('sr_address')?.value?.trim();
+    const password = document.getElementById('sr_password')?.value;
+
+    if (!name || !owner || !phone || !email || !address || !password) {
+      showError('Please fill in all required fields');
+      return;
+    }
+
+    try {
+      const data = await postJson('/api/store/register/', {
+        name,
+        owner_name: owner,
+        phone,
+        email,
+        address,
+        password,
+      });
+
+      alert(data.message || 'Registration submitted. Wait for admin approval.');
+      // Go back to store login tab
+      document.getElementById('storeTab').click();
+    } catch (err) {
+      showError(err.message);
+    }
+  }
+
+  // ─────────────────────────────────────
+  // TAB & FORM TOGGLING
+  // ─────────────────────────────────────
+  document.addEventListener('DOMContentLoaded', () => {
+    const customerTab = document.getElementById('customerTab');
+    const storeTab    = document.getElementById('storeTab');
+
+    const customerLogin    = document.getElementById('customerLogin');
+    const customerRegister = document.getElementById('customerRegister');
+    const storeLogin       = document.getElementById('storeLogin');
+    const storeRegister    = document.getElementById('storeRegister');
+
+    const showCustomerRegister = document.getElementById('showCustomerRegister');
+    const backToCustomerLogin  = document.getElementById('backToCustomerLogin');
+    const showStoreRegister    = document.getElementById('showStoreRegister');
+    const backToStoreLogin     = document.getElementById('backToStoreLogin');
+
+    function activateTab(isCustomer) {
+      if (isCustomer) {
+        customerTab.classList.add('active');
+        storeTab.classList.remove('active');
+
+        customerLogin.classList.add('visible');
+        customerRegister.classList.remove('visible');
+        storeLogin.classList.remove('visible');
+        storeRegister.classList.remove('visible');
+      } else {
+        storeTab.classList.add('active');
+        customerTab.classList.remove('active');
+
+        storeLogin.classList.add('visible');
+        storeRegister.classList.remove('visible');
+        customerLogin.classList.remove('visible');
+        customerRegister.classList.remove('visible');
+      }
+    }
+
+    customerTab.addEventListener('click', () => activateTab(true));
+    storeTab.addEventListener('click', () => activateTab(false));
+
+    showCustomerRegister.addEventListener('click', () => {
+      customerLogin.classList.remove('visible');
+      customerRegister.classList.add('visible');
+    });
+
+    backToCustomerLogin.addEventListener('click', () => {
+      customerRegister.classList.remove('visible');
+      customerLogin.classList.add('visible');
+    });
+
+    showStoreRegister.addEventListener('click', () => {
+      storeLogin.classList.remove('visible');
+      storeRegister.classList.add('visible');
+    });
+
+    backToStoreLogin.addEventListener('click', () => {
+      storeRegister.classList.remove('visible');
+      storeLogin.classList.add('visible');
+    });
+
+    // Initial state: customer login visible
+    activateTab(true);
+  });
+</script>
+
+</body>
+</html>

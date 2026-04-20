@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reorder</title>
+
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="customer-bg">
+
+<div class="container">
+
+  <div class="card">
+    <h2>Reorder</h2>
+  </div>
+
+  <!-- 🔥 Dynamic Orders -->
+  <div id="ordersContainer"></div>
+
+</div>
+
+<!-- Bottom Navigation -->
+<div class="navbar" style="position: fixed; bottom: 0; width: 95%; left: 2.5%;">
+  <div class="flex" style="justify-content: space-around;">
+    <div onclick="goToHome()">🏠</div>
+    <div onclick="goToCart()">🛒</div>
+    <div>🔁</div>
+    <div onclick="goToAccount()">👤</div>
+  </div>
+</div>
+
+<script src="{% static 'js/app.js' %}"></script>
+
+<script>
+  loadOrders();  // 🔥 load real orders
+</script>
+
+</body>
+</html>

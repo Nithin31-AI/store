@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Alerts</title>
+
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="store-bg">
+
+<button class="sidebar-toggle">Menu</button>
+
+<div class="flex">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <a href="/api/store/dashboard-page/">Dashboard</a>
+    <a href="/api/store/stock-page/">Stock</a>
+    <a href="/api/store/orders-page/">Orders</a>
+    <a href="/api/store/account-page/">Account</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+
+    <!-- Title -->
+    <div class="card">
+      <h2>Stock Alerts</h2>
+    </div>
+
+    <!-- Low Stock -->
+    <div class="card">
+      <h3>Low Stock Items</h3>
+      <div id="lowStock" class="grid"
+           style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+      </div>
+    </div>
+
+    <!-- High Demand -->
+    <div class="card">
+      <h3>High Demand Items</h3>
+      <div id="highDemand" class="grid"
+           style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="{% static 'js/app.js' %}"></script>
+
+<script>
+  loadStockAlerts();  // 🔥 load data
+</script>
+
+</body>
+</html>

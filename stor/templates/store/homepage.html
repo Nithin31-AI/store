@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store Dashboard</title>
+
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="store-bg">
+
+<button class="sidebar-toggle">Menu</button>
+
+<div class="flex">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <a href="/api/store/dashboard-page/" class="active">Dashboard</a>
+    <a href="/api/store/stock-page/">Stock</a>
+    <a href="/api/store/orders-page/">Orders</a>
+    <a href="/api/store/account-page/">Account</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+
+    <!-- Store Header -->
+    <div class="card flex" style="justify-content: space-between; align-items:center;">
+      <h2 id="storeName">Loading...</h2>
+      <button class="btn btn-primary" onclick="openAddProduct()">+ Add Product</button>
+    </div>
+
+    <!-- Product List -->
+    <div class="card">
+      <h3>Products</h3>
+
+      <div id="productContainer" class="grid" 
+           style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+        <!-- Dynamic content -->
+      </div>
+
+      <!-- Empty State -->
+      <p id="emptyMsg" class="center" style="display:none;">
+        No products available
+      </p>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="{% static 'js/app.js' %}"></script>
+
+<script>
+  loadStoreDashboard();
+</script>
+
+</body>
+</html>

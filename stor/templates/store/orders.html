@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders Received</title>
+
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="store-bg">
+
+<button class="sidebar-toggle">Menu</button>
+
+<div class="flex">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <a href="/api/store/dashboard-page/">Dashboard</a>
+    <a href="/api/store/stock-page/">Stock</a>
+    <a href="/api/store/orders-page/">Orders</a>
+    <a href="/api/store/account-page/">Account</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+
+    <div class="card">
+      <h2>Orders Received</h2>
+    </div>
+
+    <!-- 🔥 Dynamic Orders -->
+    <div id="ordersContainer"></div>
+
+  </div>
+
+</div>
+
+<script src="{% static 'js/app.js' %}"></script>
+
+<script>
+  loadStoreOrders();  // 🔥 load orders
+</script>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store Account</title>
+
+  <!-- Single, correct static CSS include -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="store-bg">
+
+<button class="sidebar-toggle">Menu</button>
+
+<div class="flex">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <a href="/api/store/dashboard-page/">Dashboard</a>
+    <a href="/api/store/stock-page/">Stock</a>
+    <a href="/api/store/orders-page/">Orders</a>
+    <a href="/api/store/account-page/" class="active">Account</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+
+    <!-- Header -->
+    <div class="card">
+      <h2>Store Account</h2>
+    </div>
+
+    <!-- Store Details (dynamic) -->
+    <div class="card">
+      <p><strong>Store Name:</strong> <span id="storeName">Loading...</span></p>
+      <p><strong>Owner Name:</strong> <span id="ownerName">–</span></p>
+      <p><strong>Phone:</strong> <span id="storePhone">–</span></p>
+      <p><strong>Email:</strong> <span id="storeEmail">–</span></p>
+      <p><strong>Address:</strong> <span id="storeAddress">–</span></p>
+    </div>
+
+    <!-- Edit -->
+    <div class="card center">
+      <button class="btn btn-secondary" onclick="editStoreDetails()">Edit Details</button>
+    </div>
+
+    <!-- Options -->
+    <div class="card">
+      <div class="flex" style="flex-direction: column;">
+        <div class="card" onclick="goToOrders()">📦 Orders</div>
+        <div class="card" onclick="goToStockAlerts()">⚠️ Stock Alerts</div>
+        <div class="card">🔐 Change Password</div>
+      </div>
+    </div>
+
+    <!-- Logout -->
+    <div class="card center">
+      <button class="btn btn-primary" onclick="logout()">Logout</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Single, correct static JS include -->
+<script src="{% static 'js/app.js' %}"></script>
+<script>
+  // Load store details when the account page opens
+  if (typeof loadStoreAccount === 'function') {
+    loadStoreAccount();
+  }
+</script>
+
+</body>
+</html>

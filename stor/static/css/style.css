@@ -1,0 +1,217 @@
+/* ═══════════════════════════════════════════════
+   near_store — style.css (fixed & complete)
+   ═══════════════════════════════════════════════ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: "Inter", sans-serif; }
+
+body {
+  min-height: 100vh;
+  color: #1f2937;
+  padding-bottom: 72px; /* ✅ FIX: space for fixed bottom navbar */
+}
+
+/* ── Backgrounds ───────────────────────── */
+
+.customer-bg { background: linear-gradient(135deg, #4facfe, #00f2fe); min-height: 100vh; }
+.auth-bg     { background: linear-gradient(135deg, #dbeafe, #bfdbfe); min-height: 100vh; }
+.store-bg    { background: linear-gradient(135deg, #3b82f6, #1e3a8a); min-height: 100vh; }
+.admin-bg    { background: linear-gradient(135deg, #e5e7eb, #9ca3af); min-height: 100vh; }
+
+/* ── Layout ────────────────────────────── */
+
+.container {
+  max-width: 480px; /* ✅ FIX: was 1200px — too wide for a mobile app */
+  margin: 0 auto;
+  padding: 16px;
+  flex: 1;
+}
+
+.flex   { display: flex; gap: 12px; }
+.grid   { display: grid; gap: 12px; }
+
+/* ✅ FIX: .center was overriding button alignment on account page.
+   Keep it as text-center only; use inline flex for centering layout. */
+.center { text-align: center; }
+
+/* ── Card ──────────────────────────────── */
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* ── Buttons ───────────────────────────── */
+
+.btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  display: inline-block;
+}
+
+.btn-primary   { background: #3b82f6; color: #fff; }
+.btn-primary:hover   { background: #2563eb; }
+
+.btn-secondary { background: #e5e7eb; color: #111827; }
+.btn-secondary:hover { background: #d1d5db; }
+
+/* ✅ ADDED: was used in app.js but never defined */
+.btn-danger    { background: #ef4444; color: #fff; }
+.btn-danger:hover    { background: #dc2626; }
+
+/* ── Input ─────────────────────────────── */
+
+.input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #d1d5db;
+  outline: none;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+}
+
+/* ── Bottom Navbar ─────────────────────── */
+
+/* ✅ FIX: Was missing — nothing in original style.css made the navbar
+   work as a fixed bottom tab bar for the customer pages */
+.navbar {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 10px 0 8px;
+  border-top: 1px solid rgba(0,0,0,0.08);
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+}
+
+.navbar .flex > div {
+  flex: 1;
+  text-align: center;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 6px 0;
+  transition: transform 0.15s;
+  user-select: none;
+}
+
+.navbar .flex > div:active { transform: scale(1.25); }
+
+/* ── Sidebar (store pages) ─────────────── */
+
+.sidebar {
+  width: 200px;
+  min-height: 100vh;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 24px 12px;
+  flex-shrink: 0;
+  transition: left 0.25s;
+}
+
+.sidebar a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #fff;
+  text-decoration: none;
+  margin-bottom: 6px;
+  font-size: 14px;
+  transition: background 0.15s;
+}
+
+.sidebar a:hover,
+.sidebar a.active { background: rgba(255,255,255,0.25); }
+
+/* ✅ FIX: sidebar-toggle was defined but never styled */
+.sidebar-toggle {
+  display: none;
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* ── Status Badges ─────────────────────── */
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.badge-success { background: #d1fae5; color: #065f46; }
+.badge-warning { background: #fef3c7; color: #92400e; }
+.badge-danger  { background: #fee2e2; color: #991b1b; }
+
+/* ── Location bar ──────────────────────── */
+
+.location {
+  font-size: 14px;
+  color: #374151;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── Tables ────────────────────────────── */
+
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 12px; text-align: left; }
+.table th { background: #f3f4f6; }
+.table tr { border-bottom: 1px solid #e5e7eb; }
+
+/* ── Footer ────────────────────────────── */
+
+.footer { text-align: center; padding: 20px; color: #6b7280; }
+
+/* ── Responsive ────────────────────────── */
+
+@media (max-width: 640px) {
+  .sidebar-toggle { display: block; }
+
+  .sidebar {
+    position: fixed;
+    left: -220px;
+    top: 0;
+    z-index: 100;
+    height: 100vh;
+    width: 200px;
+    background: #1e3a8a;
+  }
+
+  /* ✅ FIX: original used .active but app.js toggles .open */
+  .sidebar.open { left: 0; box-shadow: 4px 0 20px rgba(0,0,0,0.3); }
+
+  .container { max-width: 100%; }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart</title>
+
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="customer-bg">
+
+<div class="container">
+
+  <!-- Delivery Time -->
+  <div class="card">
+    <p><strong>Estimated Delivery:</strong> 25–30 minutes</p>
+  </div>
+
+  <!-- Cart Items (Dynamic) -->
+  <div class="card">
+    <h3>Cart Items</h3>
+    <div id="cartContainer"></div>
+  </div>
+
+  <!-- Add Items -->
+  <div class="card center">
+    <button class="btn btn-secondary" onclick="goToHome()">Add Items</button>
+  </div>
+
+  <!-- Price Summary -->
+  <div class="card">
+    <p id="subtotal">Subtotal: ₹0</p>
+    <p id="discount">Discount: ₹0</p>
+    <p><strong id="total">Total: ₹0</strong></p>
+  </div>
+
+  <!-- Checkout -->
+  <div class="card center">
+    <button class="btn btn-primary">Proceed to Checkout</button>
+  </div>
+
+</div>
+
+<!-- Bottom Navigation -->
+<div class="navbar" style="position: fixed; bottom: 0; width: 95%; left: 2.5%;">
+  <div class="flex" style="justify-content: space-around;">
+    <div onclick="goToHome()">🏠</div>
+    <div>🛒</div>
+    <div onclick="goToReorder()">🔁</div>
+    <div onclick="goToAccount()">👤</div>
+  </div>
+</div>
+
+<script src="{% static 'js/app.js' %}"></script>
+
+<script>
+  loadCart();   // 🔥 load cart on page open
+</script>
+
+</body>
+</html>
